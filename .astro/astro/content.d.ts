@@ -309,6 +309,13 @@ declare module 'astro:content' {
   collection: "vykonani-roboty";
   data: InferEntrySchema<"vykonani-roboty">
 } & { render(): Render[".md"] };
+"shafa-sylova-vvid-160a-zapas-250a.md": {
+	id: "shafa-sylova-vvid-160a-zapas-250a.md";
+  slug: "shafa-sylova-vvid-160a-zapas-250a";
+  body: string;
+  collection: "vykonani-roboty";
+  data: InferEntrySchema<"vykonani-roboty">
+} & { render(): Render[".md"] };
 "shafi-aeratoriv-agrofirma-weg-ssw07.md": {
 	id: "shafi-aeratoriv-agrofirma-weg-ssw07.md";
   slug: "shafi-aeratoriv-agrofirma-weg-ssw07";
