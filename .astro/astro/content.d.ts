@@ -211,6 +211,13 @@ declare module 'astro:content' {
   collection: "vykonani-roboty";
   data: InferEntrySchema<"vykonani-roboty">
 } & { render(): Render[".md"] };
+"hrshch-avr-2x400a-2-merezhi-dg.md": {
+	id: "hrshch-avr-2x400a-2-merezhi-dg.md";
+  slug: "hrshch-avr-2x400a-2-merezhi-dg";
+  body: string;
+  collection: "vykonani-roboty";
+  data: InferEntrySchema<"vykonani-roboty">
+} & { render(): Render[".md"] };
 "hrshch-avr-400a-technoelectric.md": {
 	id: "hrshch-avr-400a-technoelectric.md";
   slug: "hrshch-avr-400a-technoelectric";
