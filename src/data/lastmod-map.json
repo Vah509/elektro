@@ -38,6 +38,7 @@
   "src/content/vykonani-roboty/hrshch-avr-200a-skladske.md": "2026-07-26",
   "src/content/vykonani-roboty/hrshch-avr-250a-3-vvody.md": "2026-07-26",
   "src/content/vykonani-roboty/hrshch-avr-250a-kontaktory.md": "2026-07-26",
+  "src/content/vykonani-roboty/hrshch-avr-2x400a-2-merezhi-dg.md": "2026-12-01",
   "src/content/vykonani-roboty/hrshch-avr-400a-technoelectric.md": "2026-07-26",
   "src/content/vykonani-roboty/hrshch-rubilnyk-400a-oblik.md": "2026-07-26",
   "src/content/vykonani-roboty/krm-2x40kvar-odyn-korpus.md": "2026-07-26",
@@ -69,5 +70,6 @@
   "src/content/vykonani-roboty/shuz-keruvannia-zasuvkoiu.md": "2026-07-26",
   "src/content/vykonani-roboty/shuz-zasuvka.md": "2026-07-26",
   "src/content/vykonani-roboty/vrshch-200a-magazyn-kavyarnia.md": "2026-07-26",
-  "src/content/vykonani-roboty/hrshch-avr-2x400a-2-merezhi-dg.md": "2026-12-01"
+  "README.md": "2026-12-09",
+  "docs/README.md": "2026-12-09"
 }
