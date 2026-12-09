@@ -1,0 +1,13 @@
+# старая документация, перенесена в Syte_elektro_docs
+docs/changelog.md
+docs/marketing/gtm-ga4-tags.md
+docs/portfolio/card-creation-rules.md
+docs/portfolio/tags-registry.md
+docs/site/architecture.md
+docs/site/deploy-and-sitemap.md
+docs/site/layouts-and-components.md
+docs/site/page-creation-guide.md
+docs/site/performance.md
+docs/site/photos-pipeline.md
+docs/site/ru-section.md
+docs/site/tools.md
