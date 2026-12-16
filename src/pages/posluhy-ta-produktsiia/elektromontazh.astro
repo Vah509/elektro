@@ -4,6 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import AlsoMake from '../../components/AlsoMake.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
+import WorksBlock from '../../components/WorksBlock.astro';
+import { worksOnlyType } from '../../utils/worksSelection';
+
+// Шафи керування (роботи без інших типів) — приклади виконаних робіт, компактним списком
+const controlWorks = await worksOnlyType('shafi-keruvannia');
 
 const page = {
   lang:        'uk' as const,
@@ -93,6 +98,7 @@ const faqItems = [
       <div class="em-object-card"><div class="em-object-num">03</div><h3>Агропідприємства та елеватори</h3><p>Електромонтаж на зернових комплексах, фермах, тепличних господарствах.</p></div>
       <div class="em-object-card"><div class="em-object-num">04</div><h3>Торгові та комерційні об'єкти</h3><p>Торгові центри, магазини, адміністративні будівлі — нежитлові комерційні об'єкти.</p></div>
     </div>
+    <WorksBlock heading="Приклади виконаних робіт — шафи керування" rest={controlWorks} />
   </section>
 
   <!-- ХАРАКТЕРИСТИКИ — зелений -->

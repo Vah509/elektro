@@ -6,7 +6,12 @@ import AlsoMake from '../components/AlsoMake.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Photo from '../components/Photo.astro';
+import WorksBlock from '../components/WorksBlock.astro';
+import { latestMixed } from '../utils/worksSelection';
 import { fullUrl } from '../utils/photo';
+
+// 6 найновіших робіт (не більше 2 одного типу) — оновлюється автоматично за датою картки
+const latestWorks = await latestMixed(6, 2);
 
 const page = {
   lang:        'uk' as const,
@@ -93,6 +98,7 @@ const faqItems = [
         <Photo src="/images/home/home-vyrobnytstvo-elektroshchytiv-kyiv-2026-06-08.jpg" alt="Щит керування — деталь монтажу, маркування" sizes="(max-width: 900px) 50vw, 380px" loading="lazy" />
       </div>
     </div>
+    <WorksBlock heading="Останні виконані роботи" featured={latestWorks} />
     <div class="em-gallery-cta">
       <a href="/vykonani-roboty/" class="em-btn-outline">Переглянути всі роботи →</a>
     </div>

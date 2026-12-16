@@ -1,0 +1,129 @@
+---
+// Блок «Виконані роботи»: картки з фото (featured) + компактний список посилань (rest).
+// Використовується на головній, сторінках послуг (ProductLayout) та електромонтажі.
+// Власні стилі (scoped), без залежності від глобальних em-work-*.
+import type { Work } from '../utils/worksSelection';
+import { TYPE_LABELS } from '../data/tags-registry';
+import PhotoImg from './Photo.astro';
+
+interface Props {
+  heading:   string;
+  featured?: Work[];
+  rest?:     Work[];
+  /** Тип сторінки: його мітка показується на картці, якщо робота цього типу */
+  labelType?: string;
+}
+const { heading, featured = [], rest = [], labelType } = Astro.props;
+const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? labelType : w.data.types[0];
+---
+
+{(featured.length > 0 || rest.length > 0) && (
+  <div class="em-wb">
+    <h3 class="em-wb-title">{heading}</h3>
+
+    {featured.length > 0 && (
+      <div class="em-wb-grid">
+        {featured.map((w) => (
+          <a href={`/vykonani-roboty/${w.slug}/`} class="em-wb-card">
+            <div class="em-wb-photo">
+              <PhotoImg
+                src={w.data.photos[0].src}
+                alt={w.data.photos[0].caption}
+                sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 340px"
+                widths={[480, 800]}
+                loading="lazy"
+              />
+            </div>
+            <div class="em-wb-body">
+              <span class="em-wb-type">{TYPE_LABELS[typeOf(w)] ?? typeOf(w)}</span>
+              <span class="em-wb-name">{w.data.title}</span>
+              <span class="em-wb-brands">{w.data.brands.join(' · ')}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+
+    {rest.length > 0 && (
+      <ul class="em-wb-list">
+        {rest.map((w) => (
+          <li>
+            <a href={`/vykonani-roboty/${w.slug}/`}>{w.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+)}
+
+<style>
+.em-wb { margin: 36px 0 8px; }
+.em-wb-title {
+  font-family: var(--ff);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--c-head);
+  margin: 0 0 16px;
+}
+.em-wb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+@media (max-width: 900px) { .em-wb-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .em-wb-grid { grid-template-columns: 1fr; } }
+.em-wb-card {
+  background: #fff;
+  border: 1.5px solid var(--c-accent-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.em-wb-card:hover {
+  border-color: var(--c-accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+.em-wb-photo { aspect-ratio: 4 / 3; background: var(--c-bg2); overflow: hidden; }
+.em-wb-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.em-wb-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.em-wb-type {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.em-wb-name {
+  font-family: var(--ff);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--c-head);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.em-wb-brands { font-size: 11px; color: var(--c-muted); font-weight: 600; margin-top: auto; }
+.em-wb-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 24px;
+}
+@media (max-width: 700px) { .em-wb-list { grid-template-columns: 1fr; } }
+.em-wb-list a {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-accent);
+  text-decoration: none;
+}
+.em-wb-list a:hover { text-decoration: underline; }
+</style>

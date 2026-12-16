@@ -1,11 +1,11 @@
 {
   "src/pages/admin_509.astro": "2026-10-25",
-  "src/pages/index.astro": "2026-10-26",
+  "src/pages/index.astro": "2026-12-16",
   "src/pages/kontakty.astro": "2026-10-25",
   "src/pages/posluhy-ta-produktsiia/ahro.astro": "2026-07-26",
   "src/pages/posluhy-ta-produktsiia/dvyhuny.astro": "2026-12-16",
   "src/pages/posluhy-ta-produktsiia/dymovydalennia.astro": "2026-12-16",
-  "src/pages/posluhy-ta-produktsiia/elektromontazh.astro": "2026-10-25",
+  "src/pages/posluhy-ta-produktsiia/elektromontazh.astro": "2026-12-16",
   "src/pages/posluhy-ta-produktsiia/hrshch.astro": "2026-12-16",
   "src/pages/posluhy-ta-produktsiia/index.astro": "2026-10-25",
   "src/pages/posluhy-ta-produktsiia/krm.astro": "2026-12-16",
@@ -55,7 +55,7 @@
   "src/content/vykonani-roboty/shafa-shmu-dymovydalennia-5-5kvt.md": "2026-09-10",
   "src/content/vykonani-roboty/shafa-sylova-vvid-160a-zapas-250a.md": "2026-11-26",
   "src/content/vykonani-roboty/shafi-aeratoriv-agrofirma-weg-ssw07.md": "2026-07-26",
-  "src/content/vykonani-roboty/shafi-keruvannia-hradirnyi-ventilyatory.md": "2026-07-26",
+  "src/content/vykonani-roboty/shafi-keruvannia-hradirnyi-ventilyatory.md": "2026-12-16",
   "src/content/vykonani-roboty/shafi-keruvannia-indykatsii-nasosni.md": "2026-07-26",
   "src/content/vykonani-roboty/shcho-skladskyi-kompleks-3-zony.md": "2026-07-26",
   "src/content/vykonani-roboty/shchyt-obohriv-lyvnevok.md": "2026-07-26",
@@ -69,5 +69,8 @@
   "src/content/vykonani-roboty/shuz-elektrozasuvka-220v-indykatsiia-polozhennia.md": "2026-10-29",
   "src/content/vykonani-roboty/shuz-keruvannia-zasuvkoiu.md": "2026-07-26",
   "src/content/vykonani-roboty/shuz-zasuvka.md": "2026-07-26",
-  "src/content/vykonani-roboty/vrshch-200a-magazyn-kavyarnia.md": "2026-07-26"
+  "src/content/vykonani-roboty/vrshch-200a-magazyn-kavyarnia.md": "2026-07-26",
+  "src/components/WorkDescription.astro": "2026-12-16",
+  "src/components/WorksBlock.astro": "2026-12-16",
+  "src/layouts/ProductLayout.astro": "2026-12-16"
 }

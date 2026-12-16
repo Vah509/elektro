@@ -43,6 +43,9 @@ import AlsoMake from '../components/AlsoMake.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Photo from '../components/Photo.astro';
+import WorksBlock from '../components/WorksBlock.astro';
+import { TYPE_LABELS } from '../data/tags-registry';
+import { worksByType } from '../utils/worksSelection';
 import { fullUrl } from '../utils/photo';
 import { PHONE, PHONE_DISPLAY } from '../config';
 
@@ -163,6 +166,12 @@ const galleryFull = await Promise.all(gallery.items.map(item => fullUrl(item.src
 
 const lang = page.lang ?? 'uk';
 
+// Блок «Виконані роботи» цього типу (slug сторінки = ключ типу). Лише українська версія:
+// карточок російською немає. 6 з фото + компактний список, разом не більше 15.
+const WORKS_PHOTOS = 6;
+const WORKS_LIMIT  = 15;
+const typeWorks = lang === 'uk' ? await worksByType(slug) : [];
+
 // Усі продуктові сторінки отримують em-hrshch inline (+ додаткові стилі зі сторінки, якщо є)
 const layoutPage = { ...page, styles: ['em-hrshch', ...(page.styles ?? [])] };
 const hasExtra1 = Astro.slots.has('extra1');
@@ -252,6 +261,12 @@ const t = {
         </div>
       ))}
     </div>
+    <WorksBlock
+      heading={`Виконані роботи — ${TYPE_LABELS[slug] ?? slug} (${typeWorks.length})`}
+      featured={typeWorks.slice(0, WORKS_PHOTOS)}
+      rest={typeWorks.slice(WORKS_PHOTOS, WORKS_LIMIT)}
+      labelType={slug}
+    />
     <div class="em-gallery-cta">
       <a href={t.worksUrl} class="em-btn-primary">{t.viewMorePhotos}</a>
     </div>
