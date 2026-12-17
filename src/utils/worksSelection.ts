@@ -28,23 +28,25 @@ export async function worksOnlyType(type: string): Promise<Work[]> {
 }
 
 /**
- * Для кожного типу n найновіших робіт. Спершу беруться роботи, яких ще немає в інших групах
- * (щоб на сторінці не повторювались одні й ті самі посилання), якщо їх бракує — доповнюємо повторами.
+ * Для кожного типу n найновіших робіт. Типи з найменшою кількістю робіт обробляються першими
+ * і забирають свої роботи, щоб одна робота не повторювалась у двох групах; якщо унікальних
+ * бракує — група доповнюється повторами. Порядок груп у результаті збігається з порядком types.
  */
 export async function latestByTypes(types: string[], n = 3): Promise<{ type: string; works: Work[] }[]> {
   const all = await getWorksSorted();
-  const used = new Set<string>();
-  return types.map((type) => {
-    const ofType = all.filter(w => w.data.types.includes(type));
-    const fresh  = ofType.filter(w => !used.has(w.slug));
-    const picked = fresh.slice(0, n);
-    if (picked.length < n) {
-      for (const w of ofType) {
-        if (picked.length >= n) break;
-        if (!picked.includes(w)) picked.push(w);
-      }
+  const ofType = (type: string) => all.filter(w => w.data.types.includes(type));
+  const order  = [...types].sort((a, b) => ofType(a).length - ofType(b).length);
+  const used   = new Set<string>();
+  const result: Record<string, Work[]> = {};
+  for (const type of order) {
+    const list   = ofType(type);
+    const picked = list.filter(w => !used.has(w.slug)).slice(0, n);
+    for (const w of list) {
+      if (picked.length >= n) break;
+      if (!picked.includes(w)) picked.push(w);
     }
     picked.forEach(w => used.add(w.slug));
-    return { type, works: picked };
-  });
+    result[type] = picked;
+  }
+  return types.map(type => ({ type, works: result[type] ?? [] }));
 }
