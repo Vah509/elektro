@@ -1,0 +1,82 @@
+---
+// Компактний блок «Виконані роботи за напрямами» без фото: заголовок напряму (посилання на
+// сторінку послуги) і 2–3 найновіші роботи текстовими посиланнями. Для головної (uk і ru).
+import type { Work } from '../utils/worksSelection';
+
+interface Group { type: string; label: string; href: string; works: Work[]; }
+interface Props {
+  heading: string;
+  groups:  Group[];
+  lang?:   'uk' | 'ru';
+  note?:   string;
+}
+const { heading, groups, lang = 'uk', note } = Astro.props;
+const shown = groups.filter(g => g.works.length > 0 && g.href);
+---
+
+{shown.length > 0 && (
+  <div class="em-wg">
+    <h3 class="em-wg-title">{heading}</h3>
+    <div class="em-wg-grid">
+      {shown.map((g) => (
+        <div class="em-wg-card">
+          <a href={g.href} class="em-wg-head">{g.label} <span aria-hidden="true">→</span></a>
+          <ul class="em-wg-list">
+            {g.works.map((w) => (
+              <li>
+                <a href={`/vykonani-roboty/${w.slug}/`} lang={lang === 'ru' ? 'uk' : undefined}>{w.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="em-wg-note">{note}</p>}
+  </div>
+)}
+
+<style>
+.em-wg { margin: 32px 0 0; }
+.em-wg-title {
+  font-family: var(--ff);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--c-head);
+  margin: 0 0 14px;
+}
+.em-wg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 1000px) { .em-wg-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+.em-wg-card {
+  background: #fff;
+  border: 1.5px solid var(--c-accent-border);
+  border-radius: var(--radius);
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.em-wg-head {
+  font-family: var(--ff);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--c-head);
+  text-decoration: none;
+}
+.em-wg-head span { margin-left: 4px; }
+.em-wg-head:hover { color: var(--c-accent); }
+.em-wg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.em-wg-list a {
+  font-family: var(--ff-body);
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--c-accent);
+  text-decoration: none;
+}
+.em-wg-list a:hover { text-decoration: underline; }
+.em-wg-note { font-size: 12px; color: var(--c-muted); margin: 10px 0 0; }
+</style>

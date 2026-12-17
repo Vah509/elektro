@@ -3,7 +3,7 @@ id: 260707065901
 title: "Шафа керування вентиляторами охолодження градирні"
 seoTitle: "Шафа керування вентиляторами градирні | elektroschit.com.ua"
 date: 2022-09-01
-types: ["shafi-keruvannia"]
+types: ["shafi-keruvannia", "dvyhuny"]
 tags: []
 properties: ["pryamyi-pusk"]
 description: "Шафа керування вентиляторами охолодження градирні. Прямий пуск, захист двигунів, ручний та автоматичний режими роботи. Апарати Eaton, реле Relpol."

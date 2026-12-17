@@ -7,6 +7,16 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Photo from '../../components/Photo.astro';
 import { fullUrl } from '../../utils/photo';
+import WorksGroups from '../../components/WorksGroups.astro';
+import { latestByTypes } from '../../utils/worksSelection';
+import { HOME_GROUP_TYPES, SERVICE_URL_RU, TYPE_LABELS_RU } from '../../utils/serviceLinks';
+
+// По 3 последние работы по каждому направлению (карточки пока только на украинском)
+const workGroups = (await latestByTypes(HOME_GROUP_TYPES, 3)).map(g => ({
+  ...g,
+  label: TYPE_LABELS_RU[g.type] ?? g.type,
+  href:  SERVICE_URL_RU[g.type] ?? '',
+}));
 
 const page = {
   lang:        'ru' as const,
@@ -114,6 +124,7 @@ const faqItems = [
         <a href="/ru/uslugi-i-produktsiya/programmirovanie-plk/" class="em-product-card"><div class="em-product-card-body"><h3>Программирование ПЛК</h3><p>Siemens LOGO!, Schneider Zelio, ОВЕН</p></div></a>
         <a href="/ru/uslugi-i-produktsiya/elektromontazh/" class="em-product-card"><div class="em-product-card-body"><h3>Электромонтажные работы</h3><p>Монтаж, подключение, пусконаладка</p></div></a>
       </div>
+      <WorksGroups heading="Последние выполненные работы по направлениям" groups={workGroups} lang="ru" note="Описания проектов — на украинском языке." />
     </div>
   </div>
 

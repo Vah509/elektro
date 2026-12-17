@@ -1,6 +1,7 @@
 ---
 // Блок: теги + H1 + текст опису (через slot)
 import { TYPE_LABELS, TAG_LABELS, PROPERTY_LABELS } from '../data/tags-registry';
+import { SERVICE_URL } from '../utils/serviceLinks';
 
 interface Props {
   title: string;
@@ -15,9 +16,15 @@ const { title, types, tags, properties } = Astro.props;
   <!-- Розділи + теги — беруть участь у фільтрі -->
   <div class="em-work-tags">
     {types.map(t => (
-      <span class="em-work-tag em-work-tag--type">
-        {TYPE_LABELS[t] ?? t}
-      </span>
+      SERVICE_URL[t] ? (
+        <a href={SERVICE_URL[t]} class="em-work-tag em-work-tag--type em-work-tag--link">
+          {TYPE_LABELS[t] ?? t}
+        </a>
+      ) : (
+        <span class="em-work-tag em-work-tag--type">
+          {TYPE_LABELS[t] ?? t}
+        </span>
+      )
     ))}
     {tags.map(t => (
       <span class="em-work-tag em-work-tag--tag">
@@ -71,6 +78,8 @@ const { title, types, tags, properties } = Astro.props;
   white-space: nowrap;
 }
 .em-work-tag--type {}
+.em-work-tag--link { text-decoration: none; transition: background var(--transition), color var(--transition); }
+.em-work-tag--link:hover { background: var(--c-accent); color: #fff; }
 .em-work-tag--tag  {}
 
 /* Властивості */
