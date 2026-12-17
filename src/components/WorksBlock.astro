@@ -3,7 +3,6 @@
 // Використовується на головній, сторінках послуг (ProductLayout) та електромонтажі.
 // Власні стилі (scoped), без залежності від глобальних em-work-*.
 import type { Work } from '../utils/worksSelection';
-import { TYPE_LABELS } from '../data/tags-registry';
 import PhotoImg from './Photo.astro';
 
 interface Props {
@@ -11,10 +10,12 @@ interface Props {
   featured?: Work[];
   rest?:     Work[];
   /** Тип сторінки: його мітка показується на картці, якщо робота цього типу */
-  labelType?: string;
+  /** ru: назви робіт лишаються українськими, додаємо lang="uk" і примітку */
+  lang?: 'uk' | 'ru';
+  note?: string;
 }
-const { heading, featured = [], rest = [], labelType } = Astro.props;
-const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? labelType : w.data.types[0];
+const { heading, featured = [], rest = [], lang = 'uk', note } = Astro.props;
+const wLang = lang === 'ru' ? 'uk' : undefined;
 ---
 
 {(featured.length > 0 || rest.length > 0) && (
@@ -24,20 +25,18 @@ const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? la
     {featured.length > 0 && (
       <div class="em-wb-grid">
         {featured.map((w) => (
-          <a href={`/vykonani-roboty/${w.slug}/`} class="em-wb-card">
+          <a href={`/vykonani-roboty/${w.slug}/`} class="em-wb-card" lang={wLang}>
             <div class="em-wb-photo">
               <PhotoImg
                 src={w.data.photos[0].src}
                 alt={w.data.photos[0].caption}
-                sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 340px"
+                sizes="(max-width: 700px) 50vw, (max-width: 900px) 33vw, 250px"
                 widths={[480, 800]}
                 loading="lazy"
               />
             </div>
             <div class="em-wb-body">
-              <span class="em-wb-type">{TYPE_LABELS[typeOf(w)] ?? typeOf(w)}</span>
               <span class="em-wb-name">{w.data.title}</span>
-              <span class="em-wb-brands">{w.data.brands.join(' · ')}</span>
             </div>
           </a>
         ))}
@@ -48,11 +47,13 @@ const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? la
       <ul class="em-wb-list">
         {rest.map((w) => (
           <li>
-            <a href={`/vykonani-roboty/${w.slug}/`}>{w.data.title}</a>
+            <a href={`/vykonani-roboty/${w.slug}/`} lang={wLang}>{w.data.title}</a>
           </li>
         ))}
       </ul>
     )}
+
+    {note && <p class="em-wb-note">{note}</p>}
   </div>
 )}
 
@@ -61,17 +62,17 @@ const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? la
 .em-wb-title {
   font-family: var(--ff);
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
   color: var(--c-head);
   margin: 0 0 16px;
 }
 .em-wb-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
-@media (max-width: 900px) { .em-wb-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .em-wb-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .em-wb-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .em-wb-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 .em-wb-card {
   background: #fff;
   border: 1.5px solid var(--c-accent-border);
@@ -84,23 +85,16 @@ const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? la
 }
 .em-wb-card:hover {
   border-color: var(--c-accent);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-card);
 }
 .em-wb-photo { aspect-ratio: 4 / 3; background: var(--c-bg2); overflow: hidden; }
 .em-wb-photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-.em-wb-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.em-wb-type {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--c-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
+.em-wb-body { padding: 8px 10px 10px; flex: 1; }
 .em-wb-name {
   font-family: var(--ff);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12.5px;
   color: var(--c-head);
   line-height: 1.3;
   display: -webkit-box;
@@ -108,7 +102,7 @@ const typeOf = (w: Work) => (labelType && w.data.types.includes(labelType)) ? la
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.em-wb-brands { font-size: 11px; color: var(--c-muted); font-weight: 600; margin-top: auto; }
+.em-wb-note { font-size: 12px; color: var(--c-muted); margin: 10px 0 0; }
 .em-wb-list {
   list-style: none;
   margin: 18px 0 0;

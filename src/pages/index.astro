@@ -6,12 +6,18 @@ import AlsoMake from '../components/AlsoMake.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Photo from '../components/Photo.astro';
-import WorksBlock from '../components/WorksBlock.astro';
-import { latestMixed } from '../utils/worksSelection';
+import WorksGroups from '../components/WorksGroups.astro';
+import { latestByTypes } from '../utils/worksSelection';
+import { HOME_GROUP_TYPES, SERVICE_URL } from '../utils/serviceLinks';
+import { TYPE_LABELS } from '../data/tags-registry';
 import { fullUrl } from '../utils/photo';
 
-// 6 найновіших робіт (не більше 2 одного типу) — оновлюється автоматично за датою картки
-const latestWorks = await latestMixed(6, 2);
+// По 3 найновіші роботи за кожним напрямом — оновлюється автоматично за датою картки
+const workGroups = (await latestByTypes(HOME_GROUP_TYPES, 3)).map(g => ({
+  ...g,
+  label: TYPE_LABELS[g.type] ?? g.type,
+  href:  SERVICE_URL[g.type] ?? '',
+}));
 
 const page = {
   lang:        'uk' as const,
@@ -98,7 +104,6 @@ const faqItems = [
         <Photo src="/images/home/home-vyrobnytstvo-elektroshchytiv-kyiv-2026-06-08.jpg" alt="Щит керування — деталь монтажу, маркування" sizes="(max-width: 900px) 50vw, 380px" loading="lazy" />
       </div>
     </div>
-    <WorksBlock heading="Останні виконані роботи" featured={latestWorks} />
     <div class="em-gallery-cta">
       <a href="/vykonani-roboty/" class="em-btn-outline">Переглянути всі роботи →</a>
     </div>
@@ -119,6 +124,7 @@ const faqItems = [
         <a href="/posluhy-ta-produktsiia/plk/" class="em-product-card"><div class="em-product-card-body"><h3>Програмування ПЛК</h3><p>Siemens LOGO!, Schneider Zelio, ОВЕН</p></div></a>
         <a href="/posluhy-ta-produktsiia/elektromontazh/" class="em-product-card"><div class="em-product-card-body"><h3>Електромонтажні роботи</h3><p>Монтаж, підключення, пусконаладка</p></div></a>
       </div>
+      <WorksGroups heading="Останні виконані роботи за напрямами" groups={workGroups} />
     </div>
   </div>
 

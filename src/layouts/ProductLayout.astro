@@ -45,6 +45,7 @@ import Lightbox from '../components/Lightbox.astro';
 import Photo from '../components/Photo.astro';
 import WorksBlock from '../components/WorksBlock.astro';
 import { TYPE_LABELS } from '../data/tags-registry';
+import { TYPE_LABELS_RU } from '../utils/serviceLinks';
 import { worksByType } from '../utils/worksSelection';
 import { fullUrl } from '../utils/photo';
 import { PHONE, PHONE_DISPLAY } from '../config';
@@ -166,11 +167,16 @@ const galleryFull = await Promise.all(gallery.items.map(item => fullUrl(item.src
 
 const lang = page.lang ?? 'uk';
 
-// Блок «Виконані роботи» цього типу (slug сторінки = ключ типу). Лише українська версія:
-// карточок російською немає. 6 з фото + компактний список, разом не більше 15.
-const WORKS_PHOTOS = 6;
+// Блок «Виконані роботи» цього типу (slug сторінки = ключ типу). Карточки лише українською:
+// на ru-сторінках заголовок російською, назви робіт українською з приміткою.
+// 4 з фото (2 в ряд на мобільному) + компактний список, разом не більше 15.
+const WORKS_PHOTOS = 4;
 const WORKS_LIMIT  = 15;
-const typeWorks = lang === 'uk' ? await worksByType(slug) : [];
+const typeWorks = await worksByType(slug);
+const worksHeading = lang === 'ru'
+  ? `Выполненные работы — ${TYPE_LABELS_RU[slug] ?? slug} (${typeWorks.length})`
+  : `Виконані роботи — ${TYPE_LABELS[slug] ?? slug} (${typeWorks.length})`;
+const worksNote = lang === 'ru' ? 'Описания проектов — на украинском языке.' : undefined;
 
 // Усі продуктові сторінки отримують em-hrshch inline (+ додаткові стилі зі сторінки, якщо є)
 const layoutPage = { ...page, styles: ['em-hrshch', ...(page.styles ?? [])] };
@@ -262,10 +268,11 @@ const t = {
       ))}
     </div>
     <WorksBlock
-      heading={`Виконані роботи — ${TYPE_LABELS[slug] ?? slug} (${typeWorks.length})`}
+      heading={worksHeading}
       featured={typeWorks.slice(0, WORKS_PHOTOS)}
       rest={typeWorks.slice(WORKS_PHOTOS, WORKS_LIMIT)}
-      labelType={slug}
+      lang={lang}
+      note={worksNote}
     />
     <div class="em-gallery-cta">
       <a href={t.worksUrl} class="em-btn-primary">{t.viewMorePhotos}</a>

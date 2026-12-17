@@ -27,17 +27,24 @@ export async function worksOnlyType(type: string): Promise<Work[]> {
   return all.filter(w => w.data.types.length === 1 && w.data.types[0] === type);
 }
 
-/** n найновіших робіт, не більше maxPerType з одним першим типом. */
-export async function latestMixed(n = 6, maxPerType = 2): Promise<Work[]> {
+/**
+ * Для кожного типу n найновіших робіт. Спершу беруться роботи, яких ще немає в інших групах
+ * (щоб на сторінці не повторювались одні й ті самі посилання), якщо їх бракує — доповнюємо повторами.
+ */
+export async function latestByTypes(types: string[], n = 3): Promise<{ type: string; works: Work[] }[]> {
   const all = await getWorksSorted();
-  const used: Record<string, number> = {};
-  const picked: Work[] = [];
-  for (const w of all) {
-    const key = w.data.types[0] ?? '';
-    if ((used[key] ?? 0) >= maxPerType) continue;
-    used[key] = (used[key] ?? 0) + 1;
-    picked.push(w);
-    if (picked.length === n) break;
-  }
-  return picked;
+  const used = new Set<string>();
+  return types.map((type) => {
+    const ofType = all.filter(w => w.data.types.includes(type));
+    const fresh  = ofType.filter(w => !used.has(w.slug));
+    const picked = fresh.slice(0, n);
+    if (picked.length < n) {
+      for (const w of ofType) {
+        if (picked.length >= n) break;
+        if (!picked.includes(w)) picked.push(w);
+      }
+    }
+    picked.forEach(w => used.add(w.slug));
+    return { type, works: picked };
+  });
 }
