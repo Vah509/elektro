@@ -25,6 +25,7 @@ const ALL_LABELS = { ...TYPE_LABELS, ...TAG_LABELS };
 const page = {
   lang:        'uk' as const,
   altUrl:      '/ru/vykonani-roboty/',
+  noHreflang:  true, // RU-версія закрита в robots.txt: перемикач мови лишаємо, hreflang не виводимо
   section:     'vykonani-roboty',
   styles:     ['em-hrshch', 'em-work'],
   title:       'Виконані роботи — електрощити | elektroschit.com.ua',

@@ -61,6 +61,7 @@ interface PageProps {
   crumbs:       Crumb[];
   lang?:        'uk' | 'ru';
   altUrl?:      string;
+  noHreflang?:  boolean;
   ogType?:      'website' | 'article';
   verifyMeta?:  VerifyMeta[];
   styles?:      string[];
@@ -73,6 +74,7 @@ interface Props {
 const { page } = Astro.props;
 const lang        = page.lang ?? 'uk';
 const altUrl      = page.altUrl ?? null;
+const hreflangUrl = page.noHreflang ? null : altUrl;
 const ogType      = page.ogType ?? 'website';
 const ogLocale    = lang === 'ru' ? 'ru_UA' : 'uk_UA';
 const verifyMeta  = page.verifyMeta ?? [];
@@ -149,23 +151,23 @@ const localBusinessJsonLd = {
   <link rel="canonical" href={page.canonical} />
 
   <!-- hreflang — тільки якщо передано altUrl -->
-  {altUrl && lang === 'uk' && (
+  {hreflangUrl && lang === 'uk' && (
     <link rel="alternate" hreflang="uk" href={`${SITE_CANONICAL}${page.canonical.replace(SITE_CANONICAL, '')}`} />
   )}
-  {altUrl && lang === 'uk' && (
-    <link rel="alternate" hreflang="ru" href={`${SITE_CANONICAL}${altUrl}`} />
+  {hreflangUrl && lang === 'uk' && (
+    <link rel="alternate" hreflang="ru" href={`${SITE_CANONICAL}${hreflangUrl}`} />
   )}
-  {altUrl && lang === 'uk' && (
+  {hreflangUrl && lang === 'uk' && (
     <link rel="alternate" hreflang="x-default" href={`${SITE_CANONICAL}${page.canonical.replace(SITE_CANONICAL, '')}`} />
   )}
-  {altUrl && lang === 'ru' && (
+  {hreflangUrl && lang === 'ru' && (
     <link rel="alternate" hreflang="ru" href={`${SITE_CANONICAL}${page.canonical.replace(SITE_CANONICAL, '')}`} />
   )}
-  {altUrl && lang === 'ru' && (
-    <link rel="alternate" hreflang="uk" href={`${SITE_CANONICAL}${altUrl}`} />
+  {hreflangUrl && lang === 'ru' && (
+    <link rel="alternate" hreflang="uk" href={`${SITE_CANONICAL}${hreflangUrl}`} />
   )}
-  {altUrl && lang === 'ru' && (
-    <link rel="alternate" hreflang="x-default" href={`${SITE_CANONICAL}${altUrl}`} />
+  {hreflangUrl && lang === 'ru' && (
+    <link rel="alternate" hreflang="x-default" href={`${SITE_CANONICAL}${hreflangUrl}`} />
   )}
 
   <!-- Open Graph -->
