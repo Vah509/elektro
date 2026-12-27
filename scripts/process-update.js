@@ -149,13 +149,23 @@ async function main() {
       time: timeAtEnd,
       errorSummary: buildResult.errorSummary,
     });
-    await sendTelegramMessage(resultMessage);
+    if (buildResult.success) {
+      // 🟢 надсилає notify-result.js лише після успішного git push
+      fs.writeFileSync('/tmp/em-success-message.txt', resultMessage);
+    } else {
+      await sendTelegramMessage(resultMessage);
+      fs.writeFileSync('/tmp/em-error-reported', '');
+    }
   } catch (err) {
     // Несподівана помилка на будь-якому з кроків вище (мережа, диск,
     // права доступу тощо) — логуємо, а видалення ZIP і staging усе
     // одно відбудеться нижче, у finally.
     console.error('Неочікувана помилка під час обробки оновлення:', err);
     buildSucceeded = false;
+    await sendTelegramMessage(
+      `🔴 **Помилка обробки архіву, сайт не змінено**\n\`${zipName}\`\n\`\`\`\n${String(err.message).slice(0, 1500)}\n\`\`\``,
+    );
+    fs.writeFileSync('/tmp/em-error-reported', '');
   } finally {
     // --- Крок 11: видалення ZIP з ai-updates/ (ЗАВЖДИ) ---
     console.log('Видалення оригінального архіву з ai-updates/...');
